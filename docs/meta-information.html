@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Magic of Prompting. Spell-word #1: META-INFORMATION</title>
+<meta name="description" content="One word that takes the overload out of working with LLMs. By Real_Egor.">
+<link rel="canonical" href="https://real-egor.wtf/meta-information.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="The Magic of Prompting. Spell-word #1: META-INFORMATION">
+<meta property="og:description" content="One word that takes the overload out of working with LLMs. By Real_Egor.">
+<meta property="og:url" content="https://real-egor.wtf/meta-information.html">
+<meta property="og:image" content="https://real-egor.wtf/assets/meta-information.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#050706">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header><nav class="bar wrap" aria-label="Site">
+<a href="index.html">← Real_Egor</a>
+</nav>
+</header>
+<main class="art">
+<h1>The Magic of Prompting. Spell-word #1: “META-INFORMATION”</h1>
+<figure><img src="assets/meta-information.png" width="1920" height="1080" alt="The Magic of Prompting, spell-word number one: META-INFORMATION"></figure>
+<blockquote>
+<p>Disclaimer: I've been doing explorations inside the latent space of LLMs and around how an LLM thinks and reasons. In my repository I've been collecting various protocols: a thinking protocol, a task synchronization protocol, a protocol for solving hard problems from the HLE benchmark with weak models, a protocol that transfers the curvature of great artists' worldview into an LLM, and so on.</p>
+</blockquote>
+<p><strong>TL;DR:</strong> Right now everyone is trying to build memory for AI agents. I propose to look closely at the word “meta-information”, which can not only help reduce the cognitive load on the user, but may also turn out to be a universal key to understanding what should be remembered at all, and how. I don’t claim that this one article is enough to formulate all the answers, but I claim that this is the most capacious and the most fundamental word among its analogues. And the degree to which it is underrated personally amazes me to some extent. It seems to me that this term lies at the root of the unsolved problems of LLMs: unstable memory, the difficulty of taming the chain of thought, and to some extent even the quality of multi-agent vibe coding.</p>
+<p><strong>This article answers:</strong></p>
+<ul>
+<li>What does this spell-word mean to an LLM? (definition)</li>
+<li>How do you use this spell-word properly? (my personal examples)</li>
+<li>In which situations should you use it, and how? (a basic classification of examples)</li>
+</ul>
+<p><strong>Why this word is a "natural abstraction":</strong></p>
+<ol>
+<li>It isn’t boxed into a frame, unlike logs, notes etc. It covers the whole class, so nothing falls between categories.</li>
+<li>It isn’t noisy, unlike metadata, meta etc. Meta-information comes free of baggage and doesn’t pollute the context.</li>
+<li>It works as a universal construction [meta-information about... anything you wish].</li>
+</ol>
+<h2>What does the spell-word "META-INFORMATION" help you deal with?</h2>
+<p>To start, I need to immerse you in the problems I see in working with LLMs.</p>
+<h3>Problem #1. Cognitive overload from working with LLMs.</h3>
+<p>Working with Gemini and Claude, I get overloaded very often. Asked a small question, got back a huge breakdown from every angle.</p>
+<figure><img src="https://habrastorage.org/r/w1560/extt/d1/59/18/d15918823124bb7f6be285e600674cc1.jpg" alt="" loading="lazy" referrerpolicy="no-referrer"><figcaption>When the explanation of the answer is 10 times longer than the answer itself... That’s just sad.</figcaption></figure>
+<p>I've always dreamed of teaching LLMs to get to the point, and of learning to get simple answers. A simple answer from an LLM... Sounds like a dream you don’t even dare to dream. Like with a person. Asked something or asked for something and got a short answer or a result, without "telling you all about my day". No detailed breakdowns and analyses. No reading through every link and recommendation used.</p>
+<p>I'm not saying that it's all unnecessary. But... when I ask where to find a camera in Dalat, I don't want to read a pile of text about how it scoured the internet and picked 5 stores after a detailed comparison of all their prices. I want to get a summary recommendation.</p>
+<h3>Problem #2. I’m tired of cleaning up the little “margin notes” the LLM leaves in my documents.</h3>
+<p>In my line of work I make a lot of documents, and quite often use an LLM to structure and edit them. Threw in a pile of sources, gave it the structure - voilà, threw the finished report to the client.</p>
+<p>Would you want that? I sure would... But... the assembled document comes back stuffed with all sorts of references: "this is based on such-and-such document", "this point was clarified by so-and-so in such-and-such message + quote".</p>
+<p>Got a document to proofread, sort of – at least that's what I wanted. And you sit there analyzing references, doing tedious editing, rewriting every sentence “into human language”.</p>
+<h3>Problem #3. I’m tired of reminding the LLM, when working with documents, what we did with the document in previous sessions and how. Once I clean up the document, the LLM's understanding of it resets to zero.</h3>
+<figure><img src="https://habrastorage.org/r/w1560/extt/92/f2/d9/92f2d91ef28d855bce89e206dc2764b6.jpg" alt="" loading="lazy" referrerpolicy="no-referrer"><figcaption>Usually, if you ask twice to fix a document, then opening it in a new chat = you have to re-explain everything.</figcaption></figure>
+<p>This is the most ambitious problem I touch on. Working and long-term memory of the work done. I won’t go into detail, but the curious will find a lot in this article to help them design their own memory store for AI agents.</p>
+<h2>Defining META-INFORMATION [academic + in plain language]</h2>
+<p>Metadata is "data about data". Meta-information is "information about other information".</p>
+<p>Sounds like some kind of nonsense, totally useless in real life. I thought so too, until I dug to the root of what this word means.</p>
+<p>Such an abstract construct is hard to explain in words, so I'll give you a few examples:</p>
+<ul>
+<li>Let's take a simple example. The job is to boil the kettle. The product of this job will be a kettle of hot water. And the meta-information about this work will be "I went to the kitchen, checked whether there was water in it, topped up the water, put it on the stove, lit the gas, waited for the right temperature, turned off the kettle". LLMs usually report on every step they took, even after a simple task. A person just tells you: "The kettle is hot". And when someone, instead of a short "I boiled the kettle", starts telling you everything they did along such a thorny path, that's exactly when they're "dumping on you their own meta-information about the work they did".</li>
+<li>Let's take a second example, a bit more complex. The task in my example is to assemble the document "Master Data Normalization Guidelines". A complex technical document. Done well, it includes "pithy formulations", like "No duplicates in master data". But an LLM always spoon-feeds it, all the way to "why this must not be allowed", "how to keep it from happening", "where this requirement comes from", "a link to research showing that this requirement is rational and feasible". All these additions to the key formulation are "meta-information" about the guideline. About how it was invented, how it will be enforced, how it was double-checked, and so on. And yes, this is exactly why all AI slop is so exhausting to read. Ask a model to write an article, and it dumps into it not only all the "meta-information about how it assembled the article", but also pads it with "meta-information about how the reader is SUPPOSED to take the article".</li>
+</ul>
+<blockquote>
+<p>Note: my claim here is that not knowing how to handle meta-information doesn't just overload us, the first ones to get the material. It also kills the material's whole potential, because its consumer, its reader, gets it all chewed for them too. Nothing left for them to add of their own. And that's so exhausting...</p>
+</blockquote>
+<p>For me personally, the most vivid and precise definition is: "meta-information is our thoughts about what we're doing".</p>
+<ul>
+<li>Our brain's "RAM" is meta-information about what has happened to us;</li>
+<li>Our "notes in a work notebook" are meta-information about our work;</li>
+<li>Our "code comments above functions" are meta-information about what the functions are for;</li>
+<li>Our "comments in the margins of a document" are meta-information about how the document's approval went.</li>
+</ul>
+<p>Meta-information is a very broad concept. Its key difference from all other concepts: an LLM always “feels” the line between “the product - as the answer to the request” and “information about how and from what it was assembled”. Not 100% perfectly, but far better than any human.</p>
+<h2>A bit of practice. How do I, personally, manage meta-information?</h2>
+<h3>#1 In normal chat mode. The easiest to apply and the quickest to show results.</h3>
+<blockquote>
+<p>How to apply #1 in a normal chat with Claude/ChatGPT/DeepSeek/Gemini:</p>
+<p>In this chat thread, we’ll have one rule. You write your answer to me briefly; if you have questions, you place them in the right spots in the answer and mark (?) at the start of the question’s line.</p>
+<p>Below, under the answer, you make a cut “------” and below it you collect all the meta-information about the work you did to form the answer.</p>
+</blockquote>
+<p>I think many people already know the first part of the prompt. But without the second part, it doesn't work. The model generates all this meta-information in the answer anyway and can't fit it all into CoT (the reasoning before the answer).</p>
+<p><strong>RULE:</strong> If you don't want to be overloaded by "meta-...", tell the LLM where to put it, and don't even look there yourself. If you say "leave it out", the model will still write it "somewhere". This part of the output is necessary for your answer to turn out correct and clear.</p>
+<details>
+<summary>Example for #1. Prompt: "Find me a place for a first date in Dalat"</summary>
+<p><strong>Standard answer (Haiku 5.5 medium):</strong></p>
+<ul>
+<li>Fine dining, formal and special: Le Rabelais, inside the Dalat Palace Heritage Hotel. It's widely regarded as one of the best fine-dining venues in Da Lat, and flower arrangements adorn each table, creating a romantic atmosphere. It has a dress code, so dress up for it.</li>
+<li>Candlelit Vietnamese dinner: Góc Hà Thành. One guide notes that tables are candlelit come evening, making it a good option to take your amour on a romantic date. Reviewers also praise the food, and one calls it the best place to eat in Da Lat.</li>
+<li>Italian with a garden setting: Émai Italian Restaurant &amp; Gardens. A Wanderlog list describes it as the romantic ambiance of Émai Italian Restaurant &amp; Gardens, where organic ingredients meet stunning garden views.</li>
+<li>Drinks with a view (after dinner): Dalat Nights Coffee. It's a prime location where guests can enjoy sweeping views of the city, surrounded by cool breezes, mist, and sparkling lights. For sunset instead, Panorama Café sits on a hill, and one guide says many people choose to come here at dusk to see the houses and greenhouses below start sparkling.</li>
+<li>Cozy and low-key: Café Túi Mơ To, which one guide recommends for a romantic afternoon with peaceful scenery, cold breeze and hot latte.</li>
+</ul>
+<p>If you want a simple plan, I'd do dinner at Góc Hà Thành, then drinks at Dalat Nights Coffee. If you tell me your budget and whether you'd like something formal or casual, I can narrow it down.</p>
+<p>Restaurant hours and details change often, so check Google Maps before you go, especially for the cafés.</p>
+<p>Sources:</p>
+<ul>
+<li>Hotels.com, best restaurants in Da Lat</li>
+<li>Culture Trip, 10 best restaurants in Dalat</li>
+<li>Wanderlog, restaurants with a view in Da Lat</li>
+<li>Airbnb, Dalat Nights Coffee</li>
+<li>Thaiest, best cafés in Dalat for sunset and night view</li>
+<li>Thaiest, Café Túi Mơ To</li>
+</ul>
+<p><strong>Answer with the rule from #1 (Haiku 5.5 medium):</strong></p>
+<p>Three good options, depending on the vibe you want:</p>
+<ol>
+<li>Le Rabelais at Dalat Palace Heritage Hotel is a fine-dining pick, with colonial-era decor and big windows over Xuan Huong Lake. Le Rabelais at Dalat Palace Heritage Hotel is widely regarded as one of the best fine-dining venues in Da Lat.</li>
+<li>L'Amour Sky Lounge on the roof of Ladalat Hotel is good for drinks. It offers city views, a rooftop garden, and live acoustic music. Perched atop Ladalat Hotel, L'amour Sky Lounge is an exclusive sanctuary for those seeking a refined romantic escape.</li>
+<li>Dalat Nights Coffee is a casual option for after dinner. If you want to take in the full romantic night view of Da Lat, Dalat Nights Coffee is the place to go.</li>
+</ol>
+<p>(?) Do you want a fancy dinner, a casual evening, or something quieter and cheaper?</p>
+<hr />
+<p>Meta: Ran two web searches (restaurant and romantic-spot lists from Wanderlog, Culture Trip, Hotels.com, Ladalat Hotel's site, and Airbnb/VietJet guides). I picked venues that multiple sources described as romantic. I did not check current opening hours, prices, or reservation needs, and these listings may be out of date, so confirm before you go. The current date is December 8, 2026.</p>
+</details>
+<h3>#2 In publishing mode. The one that pays off the most.</h3>
+<p>As I said before, the split was such an unexpected discovery for me: product goes here / meta-information goes <s>in the trash</s>. Now I do all my documents this way, and only this way.</p>
+<blockquote>
+<p>How to apply #2 in a normal chat with Claude/Gemini/ChatGPT/DeepSeek:</p>
+<p>Here are the source materials for the document: [attach links, text, files]</p>
+<p>Assemble them into a finished "document.md", and put all the meta-information about the work into a separate file next to it, "How I assembled the document.md".</p>
+<p>If you have questions for me or couldn't find or assemble something, put that in the chat, not in the files.</p>
+</blockquote>
+<p>Again, this prompt won't surprise anyone here, except the word "meta-information". But trust me, this word changes everything. Changes the result radically.</p>
+<p><strong>Three super-duper spells for working with documents:</strong></p>
+<p>I won’t give you examples from my own work here. I want to leave you the chance to try it hands-on and find your own understanding of this term.</p>
+<ol>
+<li>If your document is still a work in progress, use the rule: “Put the meta-information about assembling the document in a separate file or send it to me in the chat.”</li>
+<li>If your document is already done but you just can’t get around to proofreading it, and it’s weighing on you, tell the LLM: “Take this document, pull out all the meta-information about how it was assembled, put that in a separate file, and leave the document ready to send.”</li>
+<li>And one more example for the most curious. If you’re preparing a marketing document, you can phrase it like this: “Write me an article on [TOPIC]. Put all the meta-information about the assembly in a separate file. Then revise the article so that the reader figures out the key thoughts and ideas on their own, and ground it in the competencies and values of [AUDIENCE]. Send me here in the chat all the meta-information about how the reader is supposed to take the article and how you grounded it in [AUDIENCE] – we’ll discuss the hooks you chose.”</li>
+</ol>
+<p>If you can grasp the core of this prompt, you’ll get a feel for the “key” to yet another spell: “CHARGE”. I’ll write a separate article about it. Master it too, and you can forget about AI slop.</p>
+<h3>#3 How to use this spell-word in agentic development in your own repository?</h3>
+<p>If you want to bring "cognitive order" to your repository and stop proofreading those 100-500 little margin notes, which on top of that are usually written in unreadable codes and chains of references across 3-4 documents, then the split "product / meta-information about the assembly" will be a special kind of pleasure for you.</p>
+<blockquote>
+<p>How to apply #3 in a repository (Claude Code / Codex / etc.):</p>
+<p>Every folder in the repository must have a meta.md file, in which any agent doing something in the folder must keep the full log of its work. Meta-information must be stored as a log, where each entry has a “timestamp”, a “tag of the session and model that did the work”, and the wording of “the task the session was solving”.</p>
+<p>All meta.md files must be in .gitignore. Creating .gitignore files is mandatory for every folder. Only the user can give permission to publish, personally and separately for each folder/file.</p>
+</blockquote>
+<p>When I started organizing my repository this way, I discovered a very unexpected additional meaning of the word "meta-information". It's the best word to describe our experience. This is exactly the information a new session needs most when it picks up work on a folder without the original context. Models find what they need in these files on their own. They navigate them perfectly, unlike a human, who can't really digest them and certainly can't keep up with how fast these meta files grow.</p>
+<figure><img src="https://habrastorage.org/r/w1560/extt/f0/ee/22/f0ee22d2d4b66afb55bb8eaa7b934314.jpg" alt="" loading="lazy" referrerpolicy="no-referrer"><figcaption>one file and one spell-word in a prompt can give +200% to AI agents’ working attention</figcaption></figure>
+<p><strong>SUMMARY - MY CLAIM:</strong> yes, I believe that the word "META-INFORMATION" is the key to understanding how memory for AI agents should be organized. All this time we've been trying to teach LLMs to remember "by the papers", when what we needed was to dig deeper: "what is it that we actually remember, and what is the right name for it?"</p>
+<h2>Afterword</h2>
+<p>This article was written by me in Russian for <a href="https://habr.com/ru/articles/1116402/">Habr</a>, by hand, without an LLM. I translated it into English very carefully together with Claude, trying to make the phrases more natural for English while keeping my own idioms, my own metaphors and my own view of this word. The models not only helped me, teaching me English, but also actively pointed out that the article is too unscientific, too much fantasy language.</p>
+<p>NOTE: I don’t think in these terms because I believe in magic. I sincerely believe we’ve invented too many "hard-to-grasp" terms that LLMs have to untangle. For me, the magic of prompting is the magic of the physics of reality. In my explorations, I like discovering semantic primes from the fundamental sciences (physics, thermodynamics) and studying them at a deeper level of understanding, applying them in psychology or information systems development. I believe these are the cleanest tokens in all of human knowledge.</p>
+<p>In this article, I tried to use everyday examples to show the "physical meaning" of the spell-word "meta-information".</p>
+<p>Translating it into English forced me to compare the semantics of several near-synonyms closely, and here’s what I concluded.</p>
+<p>So why is "META-INFORMATION" the strongest natural abstraction for an LLM (read: the most fundamental and workable token)?</p>
+<ol>
+<li>It isn’t boxed into a frame. It’s defined by the natural ontology of concepts. You can always write "put the logs in a separate file" or "list the questions separately", but that sets a frame for the LLM: anything it doesn’t count as a log or a question gets crammed into the document. Meta-information covers the whole class at once, so nothing falls through the cracks between categories.</li>
+<li>It isn’t noisy. Its close relatives are metadata, meta and the like, and they are far more common. They show up everywhere in literature and theory precisely because they started out as shorter, handier everyday versions of the base concept, meta-information. Each of them picked up its own baggage along the way. The spell-word I’m proposing is fundamental at its core, and it comes free of unneeded experience, so it doesn’t pollute the context.</li>
+<li>It works as a universal construction. Write "meta-information about...", and you can orchestrate the accumulated "experience" however you like: meta-information about the assembly, meta-information about the sources, meta-information about publishing, meta-information about support, etc., etc. You don’t have to hunt for the right term in each situation. Your brain... It stays unloaded while you steer the flows of meta-, and the model doesn’t have to juggle all the terms or keep a separate file called... "meta-information about which term was used where to refer to meta-information.md"...</li>
+</ol>
+<p class="go" style="margin-top:3em"><a data-link="metaArticle" href="meta-information.html" hidden>Discuss on LinkedIn</a></p>
+</main>
+<footer class="wrap"><div class="wallet right">
+<img src="assets/wallet-qr.svg" width="99" height="99" alt="QR code with the wallet address">
+<div><p class="nuts" lang="en">Thanks for the donations</p>
+<p>Network: <span style="white-space:nowrap">BSC (BEP-20)</span></p>
+<p class="addr"><code translate="no">0x1567a804ef45a558f58cc7449f592dd040c3404d</code> <button type="button" data-copy="0x1567a804ef45a558f58cc7449f592dd040c3404d" data-done="Copied" hidden>Copy</button></p></div>
+</div>
+<hr class="cut"><p>Meta-information about this site. Ideas and texts: Real_Egor. Pages assembled with Claude Opus 5.5, December 2026. License: <a href="https://github.com/RealEgor/re-protocol/blob/main/LICENSE">CC BY 4.0</a>. Source: <a href="https://github.com/RealEgor/re-protocol">re-protocol</a>.</p></footer>
+<script src="assets/links.js"></script>
+<script src="assets/copy.js"></script>
+</body>
+</html>

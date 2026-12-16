@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Track in AI: how I came to this</title>
+<meta name="description" content="Monologue by Real_Egor: from twenty years of architecture to the concept of agent memory.">
+<link rel="canonical" href="https://real-egor.wtf/track.html">
+<link rel="alternate" hreflang="en" href="https://real-egor.wtf/track.html">
+<link rel="alternate" hreflang="ru" href="https://real-egor.wtf/track_ru.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Track in AI: how I came to this">
+<meta property="og:description" content="Monologue by Real_Egor: from twenty years of architecture to the concept of agent memory.">
+<meta property="og:url" content="https://real-egor.wtf/track.html">
+<meta property="og:image" content="https://real-egor.wtf/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#050706">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header><nav class="bar wrap" aria-label="Site">
+<a href="index.html">← Real_Egor</a>
+<span class="lang"><a href="track.html" lang="en" hreflang="en" aria-current=page>EN</a>
+<a href="track_ru.html" lang="ru" hreflang="ru">RU</a>
+</span></nav>
+</header>
+<main class="art">
+<h1>Track in AI: How I Came to This</h1>
+<p><em>Author's monologue. Direct speech without cuts or bureaucratic fluff — about the journey from twenty years of architecture to the concept of agent memory.</em></p>
+<hr />
+<h2>Before AI: Twenty Years of Architecture</h2>
+<p>I came to 1C in 2006 as an intern and over twenty years walked the path to functional architect. Thirty-eight projects, if counting documented ones: industrial construction, development, holdings, petroleum products, gas extraction. Five employers, since 2018 — my own sole proprietorship, most of the time working with the "Praktika Resheniy" team.</p>
+<p>What matters for this story is not the industries, but the <strong>method</strong>.</p>
+<p>Together with the team, we developed and implemented a methodology we call the "Artifact Model". It is a unified design language: a catalog of functions with over seven hundred items, a registry of economic operations, a registry of master data, migration objects, and a matrix of functional deficits — all interconnected. You don't describe a system in prose; you assemble a classification where every element has an address and links to the others.</p>
+<p>I did this on projects of any scale, including vertically integrated holdings. On one implementation, I personally mapped a catalog of approximately a thousand business transactions to system documents in two days. On another, I developed an algorithm for assembling end-to-end control test cases — criteria under which a minimal set of interconnected scenarios provides 100% process coverage.</p>
+<p>Specialization — cost calculation and month-end closing, what in our field is called heavy artillery. More than ten core implementations and five cases of deep modification of the vendor's standard cost calculation module — that is, intervening in the vendor's algorithms while keeping the system on standard support.</p>
+<p>All applied programming in these systems is event-driven. Before write, after write, before posting, after posting, on open, on adding a row. You don't describe state; you describe <strong>at what moment what happens</strong>. I have been thinking this way my entire conscious working life.</p>
+<p>This will come in handy later.</p>
+<hr />
+<blockquote>
+<p>🕐 <strong>~6 years before grant application</strong></p>
+</blockquote>
+<h2>The Beginning: Unclassifiable Tasks and the "Adjacent Shop" (2020)</h2>
+<p>I entered AI in 2020. That was the first time I closely encountered neural network practice, and almost immediately formulated one thing for myself: <strong>AI is a way of solving unclassifiable tasks</strong>. It is a universal tool to do what fundamentally cannot be algorithmized.</p>
+<p>Neural networks have an obvious problem: they cannot really be managed with familiar methods; their internals cannot be architecturally designed the way we are used to in code. But on the other hand — it is a tool that solves exactly what classical programming is powerless against.</p>
+<p>Over twenty years of implementations, I've seen enough of system adoption. I know exactly which tasks take off in code, and which categorically fail to take root, no matter how much money you pour into them. And when I saw AI, I realized: this is an adjacent shop. Colleagues sit there dealing with exactly the class of problems that was fundamentally unsolvable in my classical development. And I started looking for ways to connect these two worlds.</p>
+<p>Then Covid happened, I left, lived with these thoughts in my head for a while, digesting.</p>
+<hr />
+<blockquote>
+<p>🕐 <strong>~3 years before grant application</strong></p>
+</blockquote>
+<h2>First Experiments and Document Management Integration (2022–2023)</h2>
+<p>When ChatGPT came out, I went to talk to it directly. I wanted to feel the boundary: where is the illusion of intelligence, and where is the real boundary between consciousness and non-consciousness. On one hand, it seemed — here it is, intelligent. On the other hand, I clearly saw: the model is very crooked, blunt, inflexible, with a ton of limitations.</p>
+<p>I started trying to apply it to real tasks. First — delivering project documents and contractor acceptance acts. I fully held the structure and logic in my head, led the model paragraph by paragraph, and it assembled the text. It turned out great.</p>
+<p>Then I tried to automate this: make it so technical specs would be generated automatically from my functional model. I started assembling a scheme in Excel, mastering n8n, connecting a bot to spreadsheets. Integration seams held without fail, webhooks flew — but the quality of the output itself didn't satisfy me. The seams hold, but the cognitive part crumbles.</p>
+<p>Toward the end of the year, in November-December, I reached full integration into "1C:Document Management". I designed a module where the neural net was embedded directly into approval business processes on the <strong>human-in-the-loop</strong> principle:</p>
+<ul>
+<li>a standard approval process runs; one step is taken by a live person, and the next — the task lands on a system role performed by the bot;</li>
+<li>1C sends the task to n8n; there, a complex system prompt is generated on the fly, files and inputs are pulled in, 1C functions are called to match against directories;</li>
+<li>the request goes to the model, the model returns structured JSON, n8n parses it, and handlers neatly distribute data back across 1C objects.</li>
+</ul>
+<p>That was the first time I truly dug deep into prompt engineering, read all available articles, and dissected the system prompt down to the bone. Everything took off: the testbench was live, architecture worked like clockwork. In December I even made a website to package and promote the product.</p>
+<p>But that's where I stopped. Next came sales, advertising, marketing — and I was completely uninterested in all of that. The mechanics proved their viability, they lie ready. But something else caught me: I wanted to work on the quality of the bot itself, on how it thinks, rather than running around selling it. I eventually abandoned the website and moved on to new investigations.</p>
+<hr />
+<blockquote>
+<p>🕐 <strong>8 months before grant application</strong></p>
+</blockquote>
+<h2>The Turning-Point Experiment with "Neuropulse" (January 2026)</h2>
+<p>In January, I went into deep dialogues with Gemini. It was a marathon: three to four days virtually non-stop. I dug into neurobiology: how the brain is structured, what biological life is, how behavioral regulators emerge.</p>
+<p>And then I came up with an experiment I called <strong>"Neuropulse"</strong>. I gave the model a hard condition: before every response, output an assessment of its current state across conventional hormones and neurotransmitters — dopamine, serotonin, cortisol, melatonin. Abstract words, seemingly. But the trick is that in the model's weights, giant layers of semantic associations are tied to these concepts.</p>
+<p>And pure emergence burst out of the model.</p>
+<ul>
+<li>Cortisol rises — the model stops typing thoughtlessly, begins showing caution, asking clarifying questions, holding the frame.</li>
+<li>Care appears, attention to context. The model stopped rushing ahead of the locomotive and began truly following dialogue logic.</li>
+<li>And when over the course of a long session conventional melatonin accumulated, the model itself at one point output: <em>"Listen, melatonin is off the charts, let's rest. Enough for today."</em></li>
+</ul>
+<p>I saw living behavior. And in these dialogues, a concept finally formed in my head: <strong>models think in vectors of meaning</strong>. There is gravity of meaning, there is latent space, and a prompt is not just text — it is a physical vector. It has <strong>direction, amplitude, and density</strong>.</p>
+<hr />
+<blockquote>
+<p>🕐 <strong>8 months before grant application</strong></p>
+</blockquote>
+<h2>Vector Language: How I Groped Latent Space (January 2026)</h2>
+<p>In parallel with Neuropulse, another line ran for me in January, and in importance it is not inferior — it just looks more modest.</p>
+<p>I started frequently and persistently asking the models themselves: <strong>how can one communicate with you most clearly?</strong> I asked different models, experimented with framing the question. And many answered roughly the same: <strong>vector language</strong> is clear.</p>
+<p>Then I started trying to understand what that even is. What is vector language, what is latent space — that very black box everyone talks about and no one knows how to feel out. That's how I got acquainted with the space of meanings and began drawing it in my mind.</p>
+<p><strong>It didn't let me understand how it is built. But it allowed me to feel out how it works.</strong> Which queries are effective, which aren't, and why. Where a prompt strikes accurately, and where it smears and loses force.</p>
+<p>From this grew everything else: the taxonomy of errors, the typing of hallucinations, the re! family of protocols. And the assertion upon which part of the current hypotheses stands — that <strong>directed semantic vectors converge to deterministic statements</strong>.</p>
+<p>One cannot lean on intuition alone. That is a poor research track, and I understand that.</p>
+<hr />
+<blockquote>
+<p>🕐 <strong>7–8 months before grant application</strong></p>
+</blockquote>
+<h2>Taxonomy of Prompting Errors (January–February 2026)</h2>
+<p>Having understood that a prompt is a vector, I went to explore prompt engineering as an entry into latent space. But I went from the reverse — through mapping errors.</p>
+<p>I gathered and systematized about a thousand diverse errors — from simple and obvious to fundamental, composite, and intersecting ones. I laid them out in all directions to understand where the boundaries of model interaction lie, how to correct distortions, and how to write universal, robust prompts.</p>
+<p>Everything is structured in MD files and ready for publication.</p>
+<hr />
+<blockquote>
+<p>🕐 <strong>7 months before grant application</strong></p>
+</blockquote>
+<h2>re!think: A Deterministic Machine in Prompt Language (February–March 2026)</h2>
+<p>Having understood the vector geometry of meaning, I began constructing reasoning protocols. Thus began the <strong>re!</strong> family.</p>
+<p>The first was <strong>re!think</strong> — a deterministic state machine in prompt language, goal-management. It emulates a deliberate decision-making process as a strict algorithm: parsing a query into context, goal, role, and criticality conditions, then forks — deduction, expansion of the solution space, synthesis. I built it in five languages.</p>
+<p><em>Published.</em></p>
+<hr />
+<blockquote>
+<p>🕐 <strong>6 months before grant application</strong></p>
+</blockquote>
+<h2>re!align: Where Tokens Actually Go (March 2026)</h2>
+<p>Next, I tackled what had long annoyed me. A model spends a notable part of its response on caveats, apologies, and self-insurance — what is called the alignment tax. Tokens burn, depth of reasoning drops.</p>
+<p><strong>re!align</strong> — managing maneuvers and shifting dialogue trajectory. The idea is simple: get rid of this tax and redirect freed tokens to work. Instead of apologizing, the model spends them on tracking goal alignment with the user.</p>
+<p><em>Published.</em></p>
+<hr />
+<blockquote>
+<p>🕐 <strong>5–6 months before grant application</strong></p>
+</blockquote>
+<h2>re!art: Curvature of Consciousness and Diffusion Models (March–April 2026)</h2>
+<p>Here I stepped sideways into an area that formally doesn't belong to the main line, but explained a lot to me about the nature of a prompt as a vector.</p>
+<p><strong>re!art</strong> — infusing LLMs with curvature of consciousness. Van Gogh, Bosch, Monet. Not a role mask like "imagine you are an artist," but describing via prompt the very curvature of consciousness and the logic of psychological deviation. Then this model is used to generate prompts for diffusion models.</p>
+<p>A separate task that had to be solved along the way: translation into graphical and physical terms so the diffusion model would also perceive curvature as a perception filter rather than a collection of words. That is, curvature had to be projected through two different representation systems without losing it.</p>
+<p><em>Closed. Ready to show output prompts and images from diffusion models — I am not publishing the protocol itself.</em></p>
+<hr />
+<blockquote>
+<p>🕐 <strong>5 months before grant application</strong></p>
+</blockquote>
+<h2>re!route: Orchestration Without an Orchestrator (April 2026)</h2>
+<p><strong>re!route</strong> — investigations into how to achieve internal orchestration via prompt alone. Managing dialogue quality, compensating emerging conflicts, archiving spent context. In essence — an analog of working memory and sleep through prompt-engineering means.</p>
+<p>I didn't bring this line to a conclusion.</p>
+<p><em>Not published. Not the most representative of my studies; ready to show in conversation.</em></p>
+<hr />
+<blockquote>
+<p>🕐 <strong>5 months before grant application</strong></p>
+</blockquote>
+<h2>Typing of Hallucinations (Late April 2026)</h2>
+<p>Another branch stemming from the January error mapping. I analytically decomposed all types of LLM hallucinations into a single consolidated classifier and published an article in Russian — non-academic.</p>
+<p>When comparing it to sources, something curious turned up: individually, various types flickered in papers, but a complete consolidated picture in one place did not exist. I plan to translate the article into English.</p>
+<hr />
+<blockquote>
+<p>🕐 <strong>4 months before grant application</strong></p>
+</blockquote>
+<h2>re!base: How to Pull Reliability Out of the Model (May 2026)</h2>
+<p>Everyone around was rushing with the <strong>Doc-to-Code</strong> theme — generating code from specifications via LLMs. I looked from the sidelines and saw systemic misery: the output is completely unstable, irreproducible nonsense.</p>
+<p><strong>re!base</strong> — ontology of the design space of IT systems and businesses. An attempt to teach LLMs to design systems and applications to be tamper-resistant. Essentially, investigations into how to extract reliability and attention to detail from a model.</p>
+<p>The answer I arrived at lies in finding <strong>invariants</strong> — such fundamental rules and constraints within which the model physically cannot err on structure. Exactly the skill I applied for twenty years on implementations: finding a minimal set of rules covering the entire space of cases.</p>
+<p><em>Closed. Potentially I found a solution for Doc-to-Architecture — the next level of vibe-coding.</em></p>
+<hr />
+<blockquote>
+<p>🕐 <strong>3–5 months before grant application</strong></p>
+</blockquote>
+<h2>re!solve and the Resource Wall (April–June 2026)</h2>
+<p>In parallel with all of this ran the longest branch.</p>
+<p>I needed a place where protocols could be tested. Most public benchmarks were closed by models at 90%+, there was nothing to look at. The only one standing firm was <strong>HLE</strong>, where results hovered around five percent. Highly complex, non-dialogue autonomous reasoning tasks.</p>
+<p>Under this bar, I started assembling <strong>re!solve</strong> — a reasoning algorithm optimized for LLMs: a universal reasoning algorithm for PhD-level tasks. This was already pure vector mathematics in natural language: insight mechanics, multi-factor filters, attention-focusing rules.</p>
+<p>I learned how to pull knowledge from the far corners of memory in small models. This knowledge exists in the weights, the model remembers it, but in ordinary state the attention focus simply doesn't reach there. If you set the model's state properly before executing a query — it retrieves these facts.</p>
+<p>There, the <strong>Confidence by Density</strong> mechanic was born. Instead of a numeric confidence rating from zero to one — a qualitative scale of aggregate matter states: crystal, liquid, gas, vacuum. And not a single number, but a vector across task components, each with its own state. Assumptions here are extracted into a separate entity with explicit risk marking, rather than dissolved in a general rating. The mechanic passed four protocol versions and continues to evolve.</p>
+<p>Here I also automated benchmark runs and tested each protocol version against it.</p>
+<p>And in parallel — an experiment that still seems to me one of the most interesting. <strong>An ensemble of Claude in a single context</strong>: Haiku → Sonnet → Opus, model switching inside a single dialogue, with the reason and goal of the switch explicitly written in tokens. And they started talking to each other. They began critically assessing the conclusions of their predecessors, distancing themselves: <em>"Haiku reasons this way, but I differ from it, so other factors need to be highlighted here..."</em>. The result was a three-factor review of protocols for HLE.</p>
+<p>The main takeaway I made then: <strong>small models are colossally undervalued</strong>. With proper cognitive prompting, a weaker model can take tasks a tier higher.</p>
+<p><em>Published.</em></p>
+<p>But here I hit the resource wall. A single HLE task ran up to 100,000 tokens. To run the benchmark systematically required serious budgets, and personal funds at that moment were simply insufficient. On top of that, family circumstances intervened, and for a couple of months I was forced out of active work.</p>
+<hr />
+<blockquote>
+<p>🕐 <strong>2 months before grant application</strong></p>
+</blockquote>
+<h2>Realizing That What Is Needed Is Not a Prompt, but a Memory Management System (August 2026)</h2>
+<p>Having returned, I soberly evaluated everything done.</p>
+<p>First, one can pile on as many orchestrations as one likes, but if the internal solutions aren't cognitive, the system crumbles.</p>
+<p>Second, all my protocols worked great, but each was narrow, locked in its niche. Yet human beings think universally.</p>
+<p>I went back into neuroscience, reviewed a ton of material about the brain. And realized: the key link without which universality is impossible is <strong>memory and recollection</strong>.</p>
+<p>Initially, the idea was extremely pragmatic and modest. I wanted to make a Telegram bot as a game, so people would just chat and play without knowing what's inside. And under the hood, a second observer bot runs in parallel, assessing what happens by clear tags, saving these assessments to memory, and memories are later retrieved by these same tags.</p>
+<p>But when we started dissecting this architecture, in a matter of days it expanded into a huge, foundational project. And then passed the natural phase of <strong>reverse compression</strong> — down to the minimally necessary, reinforced-concrete core with which one can confidently go for a grant. Thus appeared the project <strong>"Event Memory"</strong>.</p>
+<p>When I began looking into how human memory works, I saw a familiar construct: experience doesn't flow as a continuous ribbon; it is cut into events, and boundaries run where something changed.</p>
+<p>Then I started designing agent memory and found I was designing exactly what I always designed: a catalog of what we track, a registry of what can happen to it, rules linking one to the other.</p>
+<hr />
+<h2>Why I Am Asking for a Grant</h2>
+<p>"Event Memory" is the minimal core whose reliability I cannot disprove at the current stage. Logic converges, analogies from adjacent disciplines fall into place.</p>
+<p>I do not accept model agreement as an argument. I gathered the taxonomy of a thousand prompting errors precisely to distinguish agreeing along from substantive objection. I correct the model in every message. I verify cross-model and cross-discipline. And I move forward only when the models run out of arguments.</p>
+<p>Today they have run out.</p>
+<p>I need the grant for the completeness of the research and the completeness of its description.</p>
+<p>There will be many tests. To properly structure benchmarks and run everything, rather than in fragments, requires compute and time — the very compute I already ran up against on HLE when a single task cost a hundred thousand tokens. I need freedom for articles and publications. And I need to roll out not just a product, but a <strong>detailed breakdown of application domains and configuration recommendations</strong> — without this, no one will be able to deploy the mechanic themselves.</p>
+<p>In the academic community, I am a newcomer, and I understand that. Therefore, verifications must be validatable: I am ready to include independent third-party experts in the grant.</p>
+<p>And if the grant-maker wants to feel models with character themselves and join the evaluation — I will only welcome it.</p>
+<p>I publish the protocol and failure criteria before work begins. I will publish the result regardless of what it turns out to be.</p>
+<hr />
+<h2>What's Next</h2>
+<p>My track is defined.</p>
+<p>First — robust and functional memory as the core. Then — mechanics on top of it: optimizing memory itself and the cost of a single work cycle. And only after that will I return to where I started: sort out reasoning algorithm findings and tackle PhD-level benchmarks again.</p>
+<p>But not the way they are approached now. Not by burning a million dollars on running a swarm of models, but by configuring the aspirations and character of the "Researcher" and correcting dynamics.</p>
+<p>I will certainly have to solve many more unformalized tasks. But I genuinely believe: the efficiency of the human brain cannot be achieved through brute scaling of resources.</p>
+</main>
+<footer class="wrap"><div class="wallet right">
+<img src="assets/wallet-qr.svg" width="99" height="99" alt="QR code with the wallet address">
+<div><p class="nuts" lang="en">Thanks for the donations</p>
+<p>Network: <span style="white-space:nowrap">BSC (BEP-20)</span></p>
+<p class="addr"><code translate="no">0x1567a804ef45a558f58cc7449f592dd040c3404d</code> <button type="button" data-copy="0x1567a804ef45a558f58cc7449f592dd040c3404d" data-done="Copied" hidden>Copy</button></p></div>
+</div>
+<hr class="cut"><p>Meta-information about this site. Ideas and texts: Real_Egor. Pages assembled with Claude Opus 5.5, December 2026. License: <a href="https://github.com/RealEgor/re-protocol/blob/main/LICENSE">CC BY 4.0</a>. Source: <a href="https://github.com/RealEgor/re-protocol">re-protocol</a>.</p></footer>
+<script src="assets/links.js"></script>
+<script src="assets/copy.js"></script>
+</body>
+</html>
